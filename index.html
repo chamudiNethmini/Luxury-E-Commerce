@@ -87,9 +87,9 @@ background:#c8a96b;
 <nav class="fixed top-0 w-full z-40 bg-black/70 backdrop-blur-xl border-b border-white/10">
 <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
 
-<div class="text-3xl luxury-font tracking-widest">
+<a href="index.html" class="text-3xl luxury-font tracking-widest hover:text-[#c8a96b] transition">
 LUMIÈRE
-</div>
+</a>
 
 <div class="hidden md:flex gap-10 text-sm uppercase tracking-widest text-zinc-300">
 <a href="#collections" class="hover:text-[#c8a96b] transition">Collections</a>
@@ -97,6 +97,15 @@ LUMIÈRE
 <a href="#heritage" class="hover:text-[#c8a96b] transition">Heritage</a>
 </div>
 
+<div class="flex items-center gap-6">
+<div id="authNav" class="hidden md:flex items-center gap-3 text-sm uppercase tracking-widest">
+<a href="login.html" id="loginLink" class="border border-white/20 px-5 py-2 hover:border-[#c8a96b] hover:text-[#c8a96b] transition">Sign In</a>
+<a href="signup.html" id="signupLink" class="border border-[#c8a96b] bg-[#c8a96b] text-black px-5 py-2 hover:bg-transparent hover:text-[#c8a96b] transition">Join</a>
+</div>
+<div id="userNav" class="hidden md:flex items-center gap-4 text-sm uppercase tracking-widest">
+<span id="userGreeting" class="text-zinc-400"></span>
+<button onclick="logout()" class="hover:text-[#c8a96b] transition">Sign Out</button>
+</div>
 <button onclick="toggleCart()" class="relative group">
 <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 group-hover:text-[#c8a96b] transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14l-1 11H6L5 8zm3-2a4 4 0 118 0"/>
@@ -106,6 +115,7 @@ LUMIÈRE
 0
 </span>
 </button>
+</div>
 
 </div>
 </nav>
@@ -248,7 +258,7 @@ src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200">
 <div class="flex justify-between mt-3">
 <span class="gold">$1,250</span>
 
-<button onclick="event.stopPropagation();addToCart()"
+<button onclick="event.stopPropagation();addToCart(0)"
 class="opacity-0 group-hover:opacity-100 transition text-sm">
 Add to Bag
 </button>
@@ -269,7 +279,7 @@ src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1200">
 
 <div class="flex justify-between mt-3">
 <span class="gold">$3,890</span>
-<button onclick="event.stopPropagation();addToCart()"
+<button onclick="event.stopPropagation();addToCart(1)"
 class="opacity-0 group-hover:opacity-100 transition">
 Add to Bag
 </button>
@@ -290,7 +300,7 @@ src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200">
 
 <div class="flex justify-between mt-3">
 <span class="gold">$490</span>
-<button onclick="event.stopPropagation();addToCart()"
+<button onclick="event.stopPropagation();addToCart(2)"
 class="opacity-0 group-hover:opacity-100 transition">
 Add to Bag
 </button>
@@ -311,7 +321,7 @@ src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200">
 
 <div class="flex justify-between mt-3">
 <span class="gold">$1,780</span>
-<button onclick="event.stopPropagation();addToCart()"
+<button onclick="event.stopPropagation();addToCart(3)"
 class="opacity-0 group-hover:opacity-100 transition">
 Add to Bag
 </button>
@@ -412,16 +422,27 @@ Join
 <!-- CART DRAWER -->
 
 <div id="cartDrawer"
-class="drawer fixed top-0 right-[-420px] w-[380px] h-full bg-[#111] z-50 border-l border-white/10 p-8">
+class="drawer fixed top-0 right-[-420px] w-[380px] h-full bg-[#111] z-50 border-l border-white/10 flex flex-col">
 
-<div class="flex justify-between items-center mb-10">
+<div class="flex justify-between items-center p-8 pb-6">
 <h3 class="luxury-font text-4xl">Your Bag</h3>
-
-<button onclick="toggleCart()">✕</button>
+<button onclick="toggleCart()" class="text-zinc-400 hover:text-white transition text-xl">✕</button>
 </div>
 
-<div class="text-zinc-400">
+<div id="cartItems" class="flex-1 overflow-y-auto px-8 space-y-6"></div>
+
+<div id="cartEmpty" class="px-8 text-zinc-400">
 Luxury items added will appear here.
+</div>
+
+<div id="cartFooter" class="hidden border-t border-white/10 p-8">
+<div class="flex justify-between items-center mb-6">
+<span class="uppercase tracking-widest text-sm text-zinc-400">Subtotal</span>
+<span id="cartTotal" class="gold text-xl"></span>
+</div>
+<button class="w-full border border-[#c8a96b] py-4 uppercase tracking-widest hover:bg-[#c8a96b] hover:text-black transition">
+Checkout
+</button>
 </div>
 
 </div>
@@ -457,7 +478,7 @@ An exceptional luxury piece crafted with meticulous attention
 to detail, blending heritage craftsmanship with modern elegance.
 </p>
 
-<button onclick="addToCart()"
+<button onclick="addToCartFromModal()"
 class="mt-8 border border-[#c8a96b] px-8 py-4 hover:bg-[#c8a96b] hover:text-black transition">
 Add To Bag
 </button>
@@ -470,17 +491,127 @@ Add To Bag
 
 </div>
 
+<script src="auth.js"></script>
 <script>
 
-let cartCount=0;
+let cart=[];
+let activeModalIndex=null;
 
-function addToCart(){
-cartCount++;
-document.getElementById('cartCount').innerText=cartCount;
+function parsePrice(price){
+return Number(price.replace(/[^0-9.]/g,''));
 }
 
-function toggleCart(){
+function formatPrice(amount){
+return '$'+amount.toLocaleString();
+}
+
+function updateAuthNav(){
+const session=getSession();
+const authNav=document.getElementById('authNav');
+const userNav=document.getElementById('userNav');
+const greeting=document.getElementById('userGreeting');
+
+if(session){
+authNav.classList.add('hidden');
+userNav.classList.remove('hidden');
+greeting.textContent=session.name.split(' ')[0];
+}else{
+authNav.classList.remove('hidden');
+userNav.classList.add('hidden');
+}
+}
+
+function logout(){
+clearSession();
+updateAuthNav();
+}
+
+updateAuthNav();
+
+function addToCart(index){
+const product=products[index];
+const existing=cart.find(item=>item.id===index);
+
+if(existing){
+existing.qty++;
+}else{
+cart.push({id:index,...product,qty:1});
+}
+
+renderCart();
+toggleCart(true);
+}
+
+function addToCartFromModal(){
+if(activeModalIndex!==null){
+addToCart(activeModalIndex);
+closeModal();
+}
+}
+
+function removeFromCart(cartIndex){
+cart.splice(cartIndex,1);
+renderCart();
+}
+
+function changeQty(cartIndex,delta){
+const item=cart[cartIndex];
+item.qty+=delta;
+
+if(item.qty<=0){
+removeFromCart(cartIndex);
+}else{
+renderCart();
+}
+}
+
+function renderCart(){
+const cartItems=document.getElementById('cartItems');
+const cartEmpty=document.getElementById('cartEmpty');
+const cartFooter=document.getElementById('cartFooter');
+const cartTotal=document.getElementById('cartTotal');
+const cartCount=document.getElementById('cartCount');
+const totalQty=cart.reduce((sum,item)=>sum+item.qty,0);
+const subtotal=cart.reduce((sum,item)=>sum+parsePrice(item.price)*item.qty,0);
+
+cartCount.innerText=totalQty;
+
+if(cart.length===0){
+cartItems.innerHTML='';
+cartEmpty.classList.remove('hidden');
+cartFooter.classList.add('hidden');
+return;
+}
+
+cartEmpty.classList.add('hidden');
+cartFooter.classList.remove('hidden');
+cartTotal.innerText=formatPrice(subtotal);
+
+cartItems.innerHTML=cart.map((item,i)=>`
+<div class="flex gap-4">
+<img src="${item.img}" alt="${item.title}" class="w-20 h-24 object-cover rounded-lg">
+<div class="flex-1 min-w-0">
+<p class="text-zinc-500 text-xs">${item.brand}</p>
+<h4 class="text-sm mt-1 truncate">${item.title}</h4>
+<p class="gold text-sm mt-1">${item.price}</p>
+<div class="flex items-center gap-3 mt-3">
+<button onclick="changeQty(${i},-1)" class="w-7 h-7 border border-white/20 rounded hover:border-[#c8a96b] transition">−</button>
+<span class="text-sm w-4 text-center">${item.qty}</span>
+<button onclick="changeQty(${i},1)" class="w-7 h-7 border border-white/20 rounded hover:border-[#c8a96b] transition">+</button>
+<button onclick="removeFromCart(${i})" class="ml-auto text-xs text-zinc-500 hover:text-red-400 transition uppercase tracking-wider">Remove</button>
+</div>
+</div>
+</div>
+`).join('');
+}
+
+function toggleCart(forceOpen){
 const cart=document.getElementById('cartDrawer');
+
+if(forceOpen===true){
+cart.style.right="0";
+return;
+}
 
 if(cart.style.right==="0px"){
 cart.style.right="-420px";
@@ -488,6 +619,8 @@ cart.style.right="-420px";
 cart.style.right="0";
 }
 }
+
+renderCart();
 
 const products=[
 {
@@ -518,6 +651,7 @@ img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200"
 
 function openModal(index){
 
+activeModalIndex=index;
 const p=products[index];
 
 document.getElementById("modalTitle").innerText=p.title;
@@ -529,6 +663,7 @@ document.getElementById("modal").classList.remove("hidden");
 }
 
 function closeModal(){
+activeModalIndex=null;
 document.getElementById("modal").classList.add("hidden");
 }
 
