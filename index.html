@@ -93,7 +93,7 @@ LUMIÈRE
 
 <div class="hidden md:flex gap-10 text-sm uppercase tracking-widest text-zinc-300">
 <a href="#collections" class="hover:text-[#c8a96b] transition">Collections</a>
-<a href="#products" class="hover:text-[#c8a96b] transition">Boutique</a>
+<a href="#products/all" class="hover:text-[#c8a96b] transition">Boutique</a>
 <a href="#heritage" class="hover:text-[#c8a96b] transition">Heritage</a>
 </div>
 
@@ -182,36 +182,42 @@ Collections
 
 <div class="grid md:grid-cols-3 gap-8">
 
-<div class="group relative overflow-hidden rounded-xl">
+<div class="group relative overflow-hidden rounded-xl cursor-pointer"
+onclick="navigateToCollection('haute-couture')">
 <img class="h-[500px] w-full object-cover group-hover:scale-110 transition duration-700"
-src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1200">
+src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1200" alt="Haute Couture">
 
-<div class="absolute inset-0 bg-black/40"></div>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/25 transition duration-500"></div>
 
 <div class="absolute bottom-10 left-10">
 <h3 class="luxury-font text-4xl">Haute Couture</h3>
+<p class="text-zinc-300 text-sm mt-2 opacity-0 group-hover:opacity-100 transition">Explore Collection →</p>
 </div>
 </div>
 
-<div class="group relative overflow-hidden rounded-xl">
+<div class="group relative overflow-hidden rounded-xl cursor-pointer"
+onclick="navigateToCollection('fine-jewelry')">
 <img class="h-[500px] w-full object-cover group-hover:scale-110 transition duration-700"
-src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1200">
+src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1200" alt="Fine Jewelry">
 
-<div class="absolute inset-0 bg-black/40"></div>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/25 transition duration-500"></div>
 
 <div class="absolute bottom-10 left-10">
 <h3 class="luxury-font text-4xl">Fine Jewelry</h3>
+<p class="text-zinc-300 text-sm mt-2 opacity-0 group-hover:opacity-100 transition">Explore Collection →</p>
 </div>
 </div>
 
-<div class="group relative overflow-hidden rounded-xl">
+<div class="group relative overflow-hidden rounded-xl cursor-pointer"
+onclick="navigateToCollection('fragrances')">
 <img class="h-[500px] w-full object-cover group-hover:scale-110 transition duration-700"
-src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200">
+src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200" alt="Fragrances">
 
-<div class="absolute inset-0 bg-black/40"></div>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/25 transition duration-500"></div>
 
 <div class="absolute bottom-10 left-10">
 <h3 class="luxury-font text-4xl">Fragrances</h3>
+<p class="text-zinc-300 text-sm mt-2 opacity-0 group-hover:opacity-100 transition">Explore Collection →</p>
 </div>
 </div>
 
@@ -227,110 +233,36 @@ src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200">
 
 <div class="max-w-7xl mx-auto">
 
-<div class="flex justify-between items-end mb-16">
+<div class="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-8 mb-16">
 
 <div>
-<p class="gold uppercase tracking-[0.4em] mb-2">
+<p id="productsTagline" class="gold uppercase tracking-[0.4em] mb-2">
 Exclusive Selection
 </p>
 
-<h2 class="luxury-font text-6xl">
+<h2 id="productsTitle" class="luxury-font text-6xl">
 Featured Pieces
 </h2>
 </div>
 
-</div>
-
-<div class="grid md:grid-cols-3 lg:grid-cols-4 gap-8">
-
-<!-- PRODUCT -->
-
-<div class="product-card cursor-pointer group"
-onclick="openModal(0)">
-<div class="overflow-hidden rounded-xl">
-<img class="h-[420px] w-full object-cover transition duration-700"
-src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200">
-</div>
-
-<div class="mt-5">
-<p class="text-zinc-500 text-sm">Maison Lumière</p>
-<h3 class="text-xl mt-1">Silk Evening Dress</h3>
-
-<div class="flex justify-between mt-3">
-<span class="gold">$1,250</span>
-
-<button onclick="event.stopPropagation();addToCart(0)"
-class="opacity-0 group-hover:opacity-100 transition text-sm">
-Add to Bag
-</button>
-</div>
-</div>
-</div>
-
-<div class="product-card cursor-pointer group"
-onclick="openModal(1)">
-<div class="overflow-hidden rounded-xl">
-<img class="h-[420px] w-full object-cover transition duration-700"
-src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1200">
-</div>
-
-<div class="mt-5">
-<p class="text-zinc-500 text-sm">Atelier Gold</p>
-<h3 class="text-xl mt-1">Diamond Necklace</h3>
-
-<div class="flex justify-between mt-3">
-<span class="gold">$3,890</span>
-<button onclick="event.stopPropagation();addToCart(1)"
-class="opacity-0 group-hover:opacity-100 transition">
-Add to Bag
-</button>
-</div>
-</div>
-</div>
-
-<div class="product-card cursor-pointer group"
-onclick="openModal(2)">
-<div class="overflow-hidden rounded-xl">
-<img class="h-[420px] w-full object-cover transition duration-700"
-src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200">
-</div>
-
-<div class="mt-5">
-<p class="text-zinc-500 text-sm">Lumière Parfum</p>
-<h3 class="text-xl mt-1">Midnight Essence</h3>
-
-<div class="flex justify-between mt-3">
-<span class="gold">$490</span>
-<button onclick="event.stopPropagation();addToCart(2)"
-class="opacity-0 group-hover:opacity-100 transition">
-Add to Bag
-</button>
-</div>
-</div>
-</div>
-
-<div class="product-card cursor-pointer group"
-onclick="openModal(3)">
-<div class="overflow-hidden rounded-xl">
-<img class="h-[420px] w-full object-cover transition duration-700"
-src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200">
-</div>
-
-<div class="mt-5">
-<p class="text-zinc-500 text-sm">Maison Noir</p>
-<h3 class="text-xl mt-1">Signature Coat</h3>
-
-<div class="flex justify-between mt-3">
-<span class="gold">$1,780</span>
-<button onclick="event.stopPropagation();addToCart(3)"
-class="opacity-0 group-hover:opacity-100 transition">
-Add to Bag
-</button>
-</div>
-</div>
+<div id="categoryFilters" class="flex flex-wrap gap-3 text-sm uppercase tracking-widest">
+<button onclick="navigateToCollection('all')" data-category="all"
+class="category-btn border border-white/20 px-5 py-2 hover:border-[#c8a96b] hover:text-[#c8a96b] transition">All</button>
+<button onclick="navigateToCollection('haute-couture')" data-category="haute-couture"
+class="category-btn border border-white/20 px-5 py-2 hover:border-[#c8a96b] hover:text-[#c8a96b] transition">Haute Couture</button>
+<button onclick="navigateToCollection('fine-jewelry')" data-category="fine-jewelry"
+class="category-btn border border-white/20 px-5 py-2 hover:border-[#c8a96b] hover:text-[#c8a96b] transition">Fine Jewelry</button>
+<button onclick="navigateToCollection('fragrances')" data-category="fragrances"
+class="category-btn border border-white/20 px-5 py-2 hover:border-[#c8a96b] hover:text-[#c8a96b] transition">Fragrances</button>
 </div>
 
 </div>
+
+<div id="productGrid" class="grid md:grid-cols-3 lg:grid-cols-4 gap-8"></div>
+
+<p id="noProducts" class="hidden text-center text-zinc-500 py-20">
+No pieces found in this collection.
+</p>
 
 </div>
 
@@ -623,32 +555,167 @@ cart.style.right="0";
 
 renderCart();
 
+const collections={
+'all':{name:'Featured Pieces',tagline:'Exclusive Selection'},
+'haute-couture':{name:'Haute Couture',tagline:'Runway & Ready-to-Wear'},
+'fine-jewelry':{name:'Fine Jewelry',tagline:'Precious Metals & Stones'},
+'fragrances':{name:'Fragrances',tagline:'Signature Scents'}
+};
+
 const products=[
 {
 title:"Silk Evening Dress",
 brand:"Maison Lumière",
 price:"$1,250",
+category:"haute-couture",
 img:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200"
-},
-{
-title:"Diamond Necklace",
-brand:"Atelier Gold",
-price:"$3,890",
-img:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1200"
-},
-{
-title:"Midnight Essence",
-brand:"Lumière Parfum",
-price:"$490",
-img:"https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200"
 },
 {
 title:"Signature Coat",
 brand:"Maison Noir",
 price:"$1,780",
+category:"haute-couture",
 img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200"
+},
+{
+title:"Velvet Gala Gown",
+brand:"Maison Lumière",
+price:"$2,100",
+category:"haute-couture",
+img:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1200"
+},
+{
+title:"Diamond Necklace",
+brand:"Atelier Gold",
+price:"$3,890",
+category:"fine-jewelry",
+img:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1200"
+},
+{
+title:"Gold Hoop Earrings",
+brand:"Atelier Gold",
+price:"$1,450",
+category:"fine-jewelry",
+img:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1200"
+},
+{
+title:"Sapphire Ring",
+brand:"Maison Lumière",
+price:"$5,200",
+category:"fine-jewelry",
+img:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=1200"
+},
+{
+title:"Midnight Essence",
+brand:"Lumière Parfum",
+price:"$490",
+category:"fragrances",
+img:"https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200"
+},
+{
+title:"Amber Noir",
+brand:"Lumière Parfum",
+price:"$520",
+category:"fragrances",
+img:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1200"
+},
+{
+title:"Rose Velour",
+brand:"Lumière Parfum",
+price:"$475",
+category:"fragrances",
+img:"https://images.unsplash.com/photo-1587017539504-67cfbddcf6b2?q=80&w=1200"
 }
 ];
+
+let activeCategory='all';
+
+function renderProducts(category){
+const grid=document.getElementById('productGrid');
+const noProducts=document.getElementById('noProducts');
+const filtered=products
+.map((product,index)=>({...product,index}))
+.filter(product=>category==='all'||product.category===category);
+
+if(filtered.length===0){
+grid.innerHTML='';
+noProducts.classList.remove('hidden');
+return;
+}
+
+noProducts.classList.add('hidden');
+
+grid.innerHTML=filtered.map(product=>`
+<div class="product-card cursor-pointer group" onclick="openModal(${product.index})">
+<div class="overflow-hidden rounded-xl">
+<img class="h-[420px] w-full object-cover transition duration-700" src="${product.img}" alt="${product.title}">
+</div>
+<div class="mt-5">
+<p class="text-zinc-500 text-sm">${product.brand}</p>
+<h3 class="text-xl mt-1">${product.title}</h3>
+<div class="flex justify-between mt-3">
+<span class="gold">${product.price}</span>
+<button onclick="event.stopPropagation();addToCart(${product.index})"
+class="opacity-0 group-hover:opacity-100 transition text-sm">
+Add to Bag
+</button>
+</div>
+</div>
+</div>
+`).join('');
+}
+
+function updateProductsHeader(category){
+const info=collections[category]||collections['all'];
+document.getElementById('productsTagline').innerText=info.tagline;
+document.getElementById('productsTitle').innerText=info.name;
+
+document.querySelectorAll('.category-btn').forEach(btn=>{
+if(btn.dataset.category===category){
+btn.classList.add('border-[#c8a96b]','text-[#c8a96b]');
+btn.classList.remove('border-white/20');
+}else{
+btn.classList.remove('border-[#c8a96b]','text-[#c8a96b]');
+btn.classList.add('border-white/20');
+}
+});
+}
+
+function navigateToCollection(category){
+activeCategory=category;
+location.hash=category==='all'?'products/all':'products/'+category;
+showCategory(category);
+}
+
+function showCategory(category){
+activeCategory=category;
+renderProducts(category);
+updateProductsHeader(category);
+document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+function handleHashNavigation(){
+const hash=location.hash.replace('#','');
+
+if(hash==='products'||hash==='products/all'){
+showCategory('all');
+return;
+}
+
+if(hash.startsWith('products/')){
+const category=hash.replace('products/','');
+if(collections[category]){
+showCategory(category);
+}
+}
+}
+
+window.addEventListener('hashchange',handleHashNavigation);
+handleHashNavigation();
+if(!location.hash.includes('products')){
+renderProducts('all');
+updateProductsHeader('all');
+}
 
 function openModal(index){
 
